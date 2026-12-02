@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+kaggle.json
+*.crdownload
+app_backup.py
+static/uploads/*
+!static/uploads/.gitkeep
