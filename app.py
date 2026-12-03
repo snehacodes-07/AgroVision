@@ -1,8 +1,13 @@
 
 import os
+os.environ["TF_NUM_INTRAOP_THREADS"] = "1"
+os.environ["TF_NUM_INTEROP_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+
 import json
 import numpy as np
 import tensorflow as tf
+
 
 from flask import Flask, request, render_template_string
 from PIL import Image
@@ -350,10 +355,10 @@ def home():
 
                     image_array = preprocess_image(file_path)
 
-                    probabilities = model.predict(
-                        image_array,
-                        verbose=0
-                    )[0]
+                    probabilities = model(
+                    image_array,
+                    training=False
+                    ).numpy()[0]
 
                     predicted_index = int(np.argmax(probabilities))
 
